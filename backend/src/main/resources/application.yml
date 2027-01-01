@@ -16,3 +16,8 @@ mybatis:
 springdoc:
   swagger-ui:
     path: /swagger-ui.html
+app:
+  jwt:
+    # Local development fallback only. Set JWT_SECRET outside source control for real deployments.
+    secret: ${JWT_SECRET:local-demo-secret-change-this-before-deployment-2027}
+    expiration-ms: ${JWT_EXPIRATION_MS:3600000}
