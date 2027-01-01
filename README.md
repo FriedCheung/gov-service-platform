@@ -5,7 +5,7 @@ A portfolio-grade **government service workflow management** demo built with Jav
 > This is an independently developed learning/demo project. It is not an official product of Inspur, nor does it reproduce any proprietary government system.
 
 ## Goals
-- Demonstrate Java, Spring Boot, REST API design, MyBatis, MySQL, validation, transactions, and automated tests.
+- Demonstrate Java, Spring Boot, REST API design, Spring Security, JWT, RBAC, MyBatis, MySQL, validation, transactions, and automated tests.
 - Model a workflow: draft → submit → approve/reject.
 - Keep business rules in the service layer and persistence in mapper components.
 - Provide reproducible local infrastructure with Docker Compose.
@@ -15,9 +15,10 @@ A portfolio-grade **government service workflow management** demo built with Jav
 | Layer | Technology |
 |---|---|
 | Runtime | Java 21 |
-| Backend | Spring Boot 3.4, Spring MVC, Bean Validation |
+| Backend | Spring Boot 3.4, Spring MVC, Spring Security |
+| Authentication | JWT, BCrypt, role-based access control |
 | Persistence | MyBatis, MySQL 8.4 |
-| Cache | Redis 7.4 (next milestone) |
+| Cache | Redis 7.4 (planned) |
 | API docs | Springdoc OpenAPI |
 | Tests | JUnit 5, Spring Boot Test |
 | Infrastructure | Docker Compose, Maven |
@@ -32,13 +33,25 @@ Requirements: JDK 21, Maven 3.9+, Docker Desktop with Compose.
 
 The Compose file binds MySQL to 127.0.0.1:3307 and Redis to 127.0.0.1:6380. Local demo credentials are defined in compose.yaml; change them before any shared deployment.
 
+## Authentication quick test
+
+Register an applicant:
+
+```bash
+curl -X POST http://localhost:8080/api/auth/register -H "Content-Type: application/json" -d "{\"username\":\"demo_user\",\"password\":\"DemoPass123\",\"displayName\":\"Demo Applicant\"}"
+```
+
+Login at `POST /api/auth/login` with username and password. Copy `accessToken` from the response and send it on protected requests as `Authorization: Bearer <accessToken>`.
+
+Public registration always creates the `APPLICANT` role. Reviewer/admin roles must be provisioned through a trusted administrative process; a public registration request cannot assign privileged roles.
+
 ## Current milestone
-The first milestone includes service catalogue queries and case creation/submission. The second milestone adds approve/reject decisions and a transactional case-event audit record. Authentication, role-based access control, Redis caching, frontend UI, and CI remain future milestones.
+The project includes service catalogue queries, case creation/submission, approve/reject decisions, transactional case-event auditing, JWT login/registration, BCrypt password hashing, and basic role authorization. See [docs/security.md](docs/security.md) for the security model and known limitations.
 
 ## Repository layout
 - `backend/`: Spring Boot API
 - `database/`: schema, seed data, and migration scripts
-- `docs/`: architecture and API notes
+- `docs/`: architecture, API, and security notes
 - `compose.yaml`: local MySQL and Redis
 
 ## License
