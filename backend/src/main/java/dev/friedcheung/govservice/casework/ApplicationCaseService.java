@@ -28,4 +28,14 @@ public class ApplicationCaseService {
     if(caseMapper.submit(id)!=1) throw new IllegalStateException("Only an existing DRAFT case can be submitted");
     return caseMapper.findById(id).orElseThrow(() -> new IllegalStateException("Submitted case could not be loaded"));
   }
+  @Transactional
+  public ApplicationCase review(Long id, ReviewCaseRequest request) {
+    String targetStatus = "APPROVE".equals(request.decision()) ? "APPROVED" : "REJECTED";
+    if (caseMapper.review(id, targetStatus, request.comment()) != 1) {
+      throw new IllegalStateException("Only a SUBMITTED case can be reviewed");
+    }
+    caseMapper.insertEvent(id, "SUBMITTED", targetStatus, request.reviewerName(), request.comment());
+    return caseMapper.findById(id)
+      .orElseThrow(() -> new IllegalStateException("Reviewed case could not be loaded"));
+  }
 }
