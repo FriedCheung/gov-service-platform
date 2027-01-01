@@ -4,26 +4,33 @@ GovService is an independently developed portfolio demo, designed as a modular m
 
 ## Modules
 - serviceitem: enabled service catalogue queries.
-- casework: application creation, listing, and submission.
+- casework: application creation, submission, review, and event recording.
 - common: API response and centralized exception handling.
 - health: liveness endpoint.
 
-## Initial workflow
-`DRAFT --submit--> SUBMITTED`
+## Application lifecycle
 
-Only DRAFT cases can be submitted. Review, rejection, completion, operator identity, and immutable audit events are future milestones.
+```text
+DRAFT --submit--> SUBMITTED --approve--> APPROVED
+                              \--reject--> REJECTED
+```
+
+Only DRAFT cases can be submitted, and only SUBMITTED cases can be reviewed. Review updates the case and writes a corresponding case_event in the same transaction.
 
 ## Integrity and validation
 - Foreign key from application_case to service_item.
 - Unique case number.
-- Conditional state update prevents repeated submission.
-- HTTP request validation for applicant fields.
+- Conditional state updates prevent invalid repeated transitions.
+- HTTP request validation for applicant and reviewer fields.
+- Review decisions and their audit event are committed transactionally.
 - Database credentials can be overridden with environment variables.
 
+## Known demo limitation
+Reviewer identity is currently supplied by the request. This is only a demonstration field; it must be replaced by the authenticated principal after Spring Security and role-based access control are added.
+
 ## Planned milestones
-1. Review decisions and case-event audit log.
-2. Spring Security, JWT, and role-based access.
-3. Redis caching for service catalogue.
-4. Pagination and query filters.
-5. Vue 3 + TypeScript admin frontend.
-6. Integration tests and GitHub Actions CI.
+1. Add reviewer authentication and RBAC permissions.
+2. Add Redis caching for service catalogue.
+3. Add pagination and query filters.
+4. Add Vue 3 + TypeScript administration UI.
+5. Add integration tests and GitHub Actions CI.
