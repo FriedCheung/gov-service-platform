@@ -1,0 +1,17 @@
+target/
+*.class
+*.jar
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+.env
+.env.*
+!.env.example
+application-local.yml
+*.log
+logs/
+node_modules/
+dist/
+coverage/
