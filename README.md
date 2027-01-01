@@ -5,10 +5,9 @@ A portfolio-grade **government service workflow management** demo built with Jav
 > This is an independently developed learning/demo project. It is not an official product of Inspur, nor does it reproduce any proprietary government system.
 
 ## Goals
-
-- Demonstrate Java, Spring Boot, REST API design, MyBatis, MySQL, Redis, validation, and automated tests.
-- Model a realistic workflow: draft application → submit → accept/reject → complete.
-- Keep business rules in the service layer and persistence in mapper/repository components.
+- Demonstrate Java, Spring Boot, REST API design, MyBatis, MySQL, validation, transactions, and automated tests.
+- Model a workflow: draft → submit → approve/reject.
+- Keep business rules in the service layer and persistence in mapper components.
 - Provide reproducible local infrastructure with Docker Compose.
 
 ## Technology
@@ -18,52 +17,29 @@ A portfolio-grade **government service workflow management** demo built with Jav
 | Runtime | Java 21 |
 | Backend | Spring Boot 3.4, Spring MVC, Bean Validation |
 | Persistence | MyBatis, MySQL 8.4 |
-| Cache | Redis 7.4 (reserved for the next implementation milestone) |
+| Cache | Redis 7.4 (next milestone) |
 | API docs | Springdoc OpenAPI |
 | Tests | JUnit 5, Spring Boot Test |
 | Infrastructure | Docker Compose, Maven |
 
-## Repository layout
-
-```text
-backend/       Spring Boot REST API
-database/      Schema and seed data
-docs/          Architecture and API notes
-scripts/       Local helper scripts
-compose.yaml   MySQL and Redis
-```
-
 ## Quick start
-
 Requirements: JDK 21, Maven 3.9+, Docker Desktop with Compose.
 
-1. Start infrastructure:
+1. Start infrastructure: `docker compose up -d`
+2. Start API: `cd backend` then `mvn spring-boot:run`
+3. Check health: `curl http://localhost:8080/api/health`
+4. Open API docs: http://localhost:8080/swagger-ui.html
 
-   ```bash
-   docker compose up -d
-   ```
-
-2. Start the API:
-
-   ```bash
-   cd backend
-   mvn spring-boot:run
-   ```
-
-3. Check health:
-
-   ```bash
-   curl http://localhost:8080/api/health
-   ```
-
-4. Open API documentation at http://localhost:8080/swagger-ui.html.
-
-Default local database: `gov_service`, user `gov`, password `gov_dev_password`. Change these values before using any shared or production environment.
+The Compose file binds MySQL to 127.0.0.1:3307 and Redis to 127.0.0.1:6380. Local demo credentials are defined in compose.yaml; change them before any shared deployment.
 
 ## Current milestone
+The first milestone includes service catalogue queries and case creation/submission. The second milestone adds approve/reject decisions and a transactional case-event audit record. Authentication, role-based access control, Redis caching, frontend UI, and CI remain future milestones.
 
-The initial commit establishes the backend foundation, database schema, health endpoint, service-item and application-case APIs, and tests. Authentication, role-based access control, Redis caching, frontend UI, workflow audit trail, and CI are planned follow-up milestones.
+## Repository layout
+- `backend/`: Spring Boot API
+- `database/`: schema, seed data, and migration scripts
+- `docs/`: architecture and API notes
+- `compose.yaml`: local MySQL and Redis
 
 ## License
-
 MIT. See [LICENSE](LICENSE).
