@@ -38,3 +38,13 @@ CREATE TABLE IF NOT EXISTS case_event (
   CONSTRAINT fk_case_event_case FOREIGN KEY (case_id) REFERENCES application_case(id),
   INDEX idx_case_event_case_created (case_id, created_at)
 );
+CREATE TABLE IF NOT EXISTS app_user (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  username VARCHAR(50) NOT NULL UNIQUE,
+  password_hash VARCHAR(100) NOT NULL,
+  display_name VARCHAR(80) NOT NULL,
+  role VARCHAR(20) NOT NULL DEFAULT 'APPLICANT',
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  CONSTRAINT chk_app_user_role CHECK (role IN ('APPLICANT', 'REVIEWER', 'ADMIN'))
+);
