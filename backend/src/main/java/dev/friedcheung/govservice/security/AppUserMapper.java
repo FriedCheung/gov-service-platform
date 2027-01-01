@@ -1,6 +1,8 @@
 package dev.friedcheung.govservice.security;
 
-import org.apache.ibatis.annotations.*;
+import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Select;
+import org.apache.ibatis.annotations.Insert;
 
 @Mapper
 public interface AppUserMapper {
@@ -8,6 +10,5 @@ public interface AppUserMapper {
   AppUser findByUsername(String username);
 
   @Insert("INSERT INTO app_user(username, password_hash, display_name, role) VALUES(#{username}, #{passwordHash}, #{displayName}, 'APPLICANT')")
-  @Options(useGeneratedKeys = true, keyProperty = "id")
   int insert(AppUser user);
 }
